@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filter Table </title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    } 
+
+
+    #search {
+        width: 100%;
+        max-width: 300px;
+        padding: 10px;
+        margin: 15px auto;
+        display: block;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+
+    @media (max-width: 600px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+        tr {
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        td {
+            text-align: right;
+            padding-left: 50%;
+            position: relative;
+        }
+        td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 10px;
+            font-weight: bold;
+            text-align: left;
+        }
+        th {
+            display: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h2>Filter Table</h2>
+
+<input type="text" id="search" placeholder="Search..." onkeyup="filterTable()">
+
+<div id="tableContainer"></div>
+
+<script>
+
+const data = [
+    { name: "Nithish", place: "Kovai" },
+    { name: "Meena", place: "Trichy" },
+    { name: "Atchaya", place: "chennai" },
+    { name: "Maha", place:"karaikudi" },
+    { name: "karthik", place: "ayyampet" },
+    { name: "Siva", place: "trichy" },
+    { name: "Nivin", place: "kerala" },
+    { name: "Abi", place: "Kollam" },
+];
+
+
+function createTable(dataArray) {
+    let container = document.getElementById("tableContainer");
+    container.innerHTML = "";
+
+    let table = document.createElement("table");
+
+    let header = table.insertRow();
+    ["Name", "Place"].forEach(text => {
+        let th = document.createElement("th");
+        th.innerText = text;
+        header.appendChild(th);
+    });
+
+    dataArray.forEach(item => {
+        let row = table.insertRow();
+
+        let nameCell = row.insertCell();
+        nameCell.innerText = item.name;
+        nameCell.setAttribute("data-label", "Name");
+
+        let placeCell = row.insertCell();
+        placeCell.innerText = item.place;
+        placeCell.setAttribute("data-label", "Place");
+    });
+
+    container.appendChild(table);
+}
+
+function filterTable() {
+    let filter = document.getElementById("search").value.toLowerCase();
+
+
+    let filteredData = data.filter(item =>
+        item.name.toLowerCase().includes(filter) ||
+        item.place.toLowerCase().includes(filter)
+    );
+
+    createTable(filteredData);
+}
+
+createTable(data);
+</script>
+
+</body>
+</html>
